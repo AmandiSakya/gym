@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iron Journal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Iron Journal</h1><button id="lock" class="ghost" aria-label="Unlock editing">🔒</button></header>
+<div id="toast"></div>
+<main>
+
+<section id="library" class="tab on">
+  <h2>Exercise Library</h2>
+  <div class="filters">
+    <input id="q" placeholder="Search exercises…">
+    <select id="fm"></select><select id="fe"></select><select id="fd"></select>
+  </div>
+  <div id="exGrid" class="grid"></div>
+  <details class="card edit"><summary>+ Add exercise</summary>
+    <input id="xn" placeholder="Name"><input id="xm" placeholder="Target muscle (e.g. Chest)">
+    <input id="xe" placeholder="Equipment (e.g. Barbell)">
+    <select id="xd"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+    <input id="xu" placeholder="Image / GIF / MP4 link">
+    <button class="primary" id="addEx">Save exercise</button>
+  </details>
+</section>
+
+<section id="journal" class="tab">
+  <h2>Today's Workout</h2>
+  <div class="card edit">
+    <input type="date" id="jd"><select id="jx"></select>
+    <div class="row3"><input id="js" type="number" inputmode="numeric" placeholder="Sets"><input id="jr" type="number" inputmode="numeric" placeholder="Reps"><input id="jw" type="number" inputmode="decimal" placeholder="Kg"></div>
+    <input id="jn" placeholder="Notes (optional)">
+    <button class="primary" id="addLog">Save set</button>
+  </div>
+  <div id="chips"></div>
+  <h3>Recent</h3><div id="logList"></div>
+  <details class="card edit"><summary>Routines</summary>
+    <input id="rn" placeholder="Routine name (e.g. Push Day)">
+    <select id="rx" multiple size="5"></select>
+    <button class="primary" id="addRt">Save routine</button>
+  </details>
+  <div id="rtList"></div>
+</section>
+
+<section id="progress" class="tab">
+  <h2>Progress</h2>
+  <div class="card"><h3>Volume per session (kg)</h3><canvas id="c1"></canvas></div>
+  <div class="card"><h3>Strength</h3><select id="px"></select><canvas id="c2"></canvas></div>
+  <div class="card"><h3>Body weight</h3><canvas id="c3"></canvas>
+    <div class="edit row2"><input id="bw" type="number" inputmode="decimal" placeholder="Today's kg"><button class="primary" id="addBw">Add</button></div></div>
+</section>
+
+<section id="tools" class="tab">
+  <h2>Calculators</h2>
+  <details class="card" open><summary>BMI</summary>
+    <div class="row2"><input id="b1" type="number" placeholder="Weight kg"><input id="b2" type="number" placeholder="Height cm"></div>
+    <button class="primary" onclick="calcBMI()">Calculate</button><p id="bo" class="res"></p></details>
+  <details class="card"><summary>Calories (TDEE)</summary>
+    <div class="row3"><input id="t1" type="number" placeholder="Kg"><input id="t2" type="number" placeholder="Cm"><input id="t3" type="number" placeholder="Age"></div>
+    <select id="t4"><option value="m">Male</option><option value="f">Female</option></select>
+    <select id="t5"><option value="1.2">Sedentary</option><option value="1.375">Light (1-3 days)</option><option value="1.55" selected>Moderate (3-5 days)</option><option value="1.725">Very active (6-7 days)</option></select>
+    <button class="primary" onclick="calcTDEE()">Calculate</button><p id="to" class="res"></p></details>
+  <details class="card"><summary>One-rep max</summary>
+    <div class="row2"><input id="o1" type="number" placeholder="Weight kg"><input id="o2" type="number" placeholder="Reps"></div>
+    <button class="primary" onclick="calcORM()">Calculate</button><p id="oo" class="res"></p></details>
+  <details class="card"><summary>Macros</summary>
+    <input id="m1" type="number" placeholder="Body weight kg"><input id="m2" type="number" placeholder="Daily calories (from TDEE)">
+    <select id="m3"><option value="-500">Lose fat</option><option value="0" selected>Maintain</option><option value="300">Build muscle</option></select>
+    <button class="primary" onclick="calcMacro()">Calculate</button><p id="mo" class="res"></p></details>
+</section>
+
+<section id="photos" class="tab">
+  <h2>Progress Photos</h2>
+  <p class="muted" id="phNote">Private. Unlock with your PIN (🔒 top right) to view.</p>
+  <div class="card edit"><input id="pl" placeholder="Label (e.g. Week 4 front)"><input type="file" id="pf" accept="image/*"><button class="primary" id="addPh">Upload</button></div>
+  <div id="phGrid" class="grid"></div>
+</section>
+
+</main>
+<nav>
+  <button data-t="library" class="on">📚<span>Library</span></button>
+  <button data-t="journal">📝<span>Journal</span></button>
+  <button data-t="progress">📈<span>Progress</span></button>
+  <button data-t="tools">🧮<span>Tools</span></button>
+  <button data-t="photos">📷<span>Photos</span></button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

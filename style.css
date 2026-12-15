@@ -1,0 +1,49 @@
+/* Black & red theme. Variable names are kept so app.js keeps working. */
+:root{
+  --navy:#141414;   /* header, inputs, nav */
+  --pink:#E10600;   /* main red accent */
+  --blush:#EDEDED;  /* main text */
+  --sky:#B3B3B3;    /* secondary buttons, muted text */
+  --slate:#1F1F1F;  /* cards */
+  --ink:#000000;    /* page background */
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--blush);font:400 18px/1.4 'Barlow Condensed',sans-serif;padding-bottom:84px}
+h1,h2,h3{font-family:'Bebas Neue',sans-serif;color:#fff;letter-spacing:1px;font-weight:400}
+h2{margin:18px 0 12px;font-size:2.2rem} h3{margin:12px 0 6px;font-size:1.4rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--navy);border-bottom:3px solid var(--pink);position:sticky;top:0;z-index:5}
+header h1{font-size:1.9rem;color:var(--pink)}
+main{max-width:760px;margin:auto;padding:0 14px}
+.tab{display:none}.tab.on{display:block;animation:in .2s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.card{background:var(--slate);border-radius:14px;padding:14px;margin:12px 0;border:1px solid #2c2c2c}
+summary{font-weight:700;font-size:1.2rem;cursor:pointer;min-height:48px;display:flex;align-items:center;color:#fff}
+input,select,button{font:inherit;width:100%;min-height:48px;border-radius:10px;border:2px solid transparent;padding:0 12px;margin:6px 0}
+input,select{background:var(--navy);color:#fff;border-color:#2c2c2c}
+input:focus,select:focus{outline:none;border-color:var(--pink)}
+select[multiple]{padding:6px}
+button{background:var(--sky);color:var(--ink);font-weight:700;cursor:pointer}
+button.primary{background:var(--pink);color:#fff;font-size:1.2rem;text-transform:uppercase;letter-spacing:1px} /* Von Restorff: one standout action */
+button.primary:active{background:#a80500}
+button.ghost{background:none;width:48px;font-size:1.3rem;margin:0}
+.row2,.row3{display:grid;gap:8px}.row2{grid-template-columns:1fr 1fr}.row3{grid-template-columns:1fr 1fr 1fr}
+.filters{display:grid;gap:6px;grid-template-columns:1fr 1fr}.filters input{grid-column:1/3}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.ex{background:var(--slate);border-radius:14px;overflow:hidden;border:1px solid #2c2c2c}
+.ex img,.ex video,.ph{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;font-size:3rem;background:var(--navy)}
+.ex div{padding:10px}.ex b{color:#fff;display:block;font-size:1.15rem}
+.tag{display:inline-block;background:var(--navy);color:var(--pink);border-radius:8px;padding:1px 8px;margin:4px 4px 0 0;font-size:.9rem;border:1px solid #2c2c2c}
+.item{display:flex;justify-content:space-between;align-items:center;background:var(--slate);border-radius:12px;padding:8px 12px;margin:6px 0;border-left:4px solid var(--pink)}
+.item button{width:48px;background:none;color:var(--pink);margin:0}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+#chips button{width:auto;white-space:nowrap;background:var(--navy);color:var(--blush);border-color:var(--pink)}
+.res{color:#fff;font-size:1.3rem;margin-top:8px}.muted{color:var(--sky)}
+.edit{display:none}body.unlocked .edit{display:block}body.unlocked .row2.edit,body.unlocked .row3.edit{display:grid}
+body.unlocked .card.edit{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--navy);border-top:2px solid #2c2c2c;z-index:5}
+nav button{background:none;color:var(--sky);margin:0;border-radius:0;height:68px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:1.2rem;gap:2px}
+nav button span{font-size:.85rem;text-transform:uppercase;letter-spacing:1px}
+nav button.on{color:var(--pink);border-top:3px solid var(--pink)}
+#toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--pink);color:#fff;padding:8px 18px;border-radius:20px;font-weight:700;opacity:0;transition:.3s;z-index:9}
+#toast.on{opacity:1}
+canvas{max-height:240px}
