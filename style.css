@@ -47,3 +47,24 @@ nav button.on{color:var(--pink);border-top:3px solid var(--pink)}
 #toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--pink);color:#fff;padding:8px 18px;border-radius:20px;font-weight:700;opacity:0;transition:.3s;z-index:9}
 #toast.on{opacity:1}
 canvas{max-height:240px}
+
+/* ---------- Warm & personal touches ---------- */
+body{background:radial-gradient(circle at top,#220606,#000 55%) fixed}
+.brand{display:flex;align-items:center;gap:10px}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--pink);animation:beat 2.4s infinite}
+@keyframes beat{0%,100%{box-shadow:0 0 0 0 rgba(225,6,0,.6)}50%{box-shadow:0 0 0 9px rgba(225,6,0,0)}}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;margin:16px 0;padding:16px;border-radius:22px;background:radial-gradient(circle at 85% 15%,rgba(225,6,0,.35),transparent 60%),var(--slate);border:1px solid #3a1a1a}
+.hero .big{margin:4px 0 8px;font-size:2.5rem;line-height:1}
+.hero-img img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:20px;border:3px solid var(--pink);box-shadow:0 10px 30px rgba(225,6,0,.35);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(1deg)}}
+.card,.ex{transition:transform .2s,box-shadow .2s}
+.card:hover,.ex:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(225,6,0,.18)}
+button:active{transform:scale(.97)}
+#cheer{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;place-items:center;z-index:20;overflow:hidden}
+#cheer.on{display:grid}
+.cheer-box{text-align:center;padding:24px;animation:pop .35s}
+.cheer-box img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--pink);box-shadow:0 0 40px rgba(225,6,0,.6)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.fl{position:absolute;bottom:-30px;color:var(--pink);animation:up 2.4s ease-in forwards;font-style:normal}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
