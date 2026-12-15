@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Iron Journal</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>Iron Journal</h1><button id="lock" class="ghost" aria-label="Unlock editing">🔒</button></header>
+<header><div class="brand"><img src="avatar.jpg" class="av" alt=""><h1>Iron Journal</h1></div><button id="lock" class="ghost" aria-label="Unlock editing">🔒</button></header>
+<div id="cheer"><div class="cheer-box"><img src="avatar.jpg" alt=""><h2 id="cm"></h2><p class="muted">tap to close</p></div></div>
 <div id="toast"></div>
 <main>
 
 <section id="library" class="tab on">
+  <div class="hero"><div><p id="hi" class="muted"></p><h2 class="big">Every rep counts 💪</h2><p id="streak" class="res"></p></div><div class="hero-img"><img src="hero.jpg" alt="Me at the gym journey"></div></div>
   <h2>Exercise Library</h2>
   <div class="filters">
     <input id="q" placeholder="Search exercises…">
@@ -90,5 +92,6 @@
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="app.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>
